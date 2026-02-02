@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo Chat App - Mockups Index</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background: #0d1117;
+      color: #e6edf3;
+      min-height: 100vh;
+      padding: 40px;
+    }
+
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #8b949e;
+      font-size: 16px;
+      margin-bottom: 40px;
+    }
+
+    .mockup-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .mockup-card {
+      background: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.2s;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .mockup-card:hover {
+      border-color: #58a6ff;
+      transform: translateY(-2px);
+    }
+
+    .mockup-preview {
+      height: 180px;
+      background: #0d1117;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 48px;
+      border-bottom: 1px solid #30363d;
+    }
+
+    .mockup-info {
+      padding: 16px;
+    }
+
+    .mockup-title {
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .mockup-desc {
+      font-size: 14px;
+      color: #8b949e;
+      line-height: 1.4;
+    }
+
+    .section-title {
+      font-size: 18px;
+      color: #8b949e;
+      margin: 40px 0 20px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #30363d;
+    }
+
+    .docs-link {
+      display: inline-block;
+      margin-top: 40px;
+      color: #58a6ff;
+      text-decoration: none;
+    }
+
+    .docs-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1> Todo Chat App</h1>
+    <p class="subtitle">UI Mockups — Click any card to view the full mockup</p>
+
+    <h2 class="section-title">Core Views</h2>
+    <div class="mockup-grid">
+      <a href="main-view.html" class="mockup-card">
+        <div class="mockup-preview"></div>
+        <div class="mockup-info">
+          <div class="mockup-title">Main View</div>
+          <div class="mockup-desc">Side-by-side chat and todo list with an active conversation about planning a Rome trip.</div>
+        </div>
+      </a>
+
+      <a href="empty-state.html" class="mockup-card">
+        <div class="mockup-preview"></div>
+        <div class="mockup-info">
+          <div class="mockup-title">Empty State</div>
+          <div class="mockup-desc">First launch / new list experience with the welcome message "Where would you like to go today?"</div>
+        </div>
+      </a>
+
+      <a href="edit-todo.html" class="mockup-card">
+        <div class="mockup-preview"></div>
+        <div class="mockup-info">
+          <div class="mockup-title">Inline Editing</div>
+          <div class="mockup-desc">User directly editing a todo item's text and due date with the LLM notified of the change.</div>
+        </div>
+      </a>
+    </div>
+
+    <h2 class="section-title">Dialogs & States</h2>
+    <div class="mockup-grid">
+      <a href="confirmation-dialog.html" class="mockup-card">
+        <div class="mockup-preview">WARNING:</div>
+        <div class="mockup-info">
+          <div class="mockup-title">Confirmation Dialog</div>
+          <div class="mockup-desc">LLM requesting user confirmation before a file operation (creating a new list).</div>
+        </div>
+      </a>
+
+      <a href="error-state.html" class="mockup-card">
+        <div class="mockup-preview">[ERROR]</div>
+        <div class="mockup-info">
+          <div class="mockup-title">Error State</div>
+          <div class="mockup-desc">API failure with error details and retry option. Todo list remains safe.</div>
+        </div>
+      </a>
+    </div>
+
+    <a href="../initial/overview.md" class="docs-link"> View Project Overview Document →</a>
+  </div>
+</body>
+</html>

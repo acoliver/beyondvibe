@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "provider": "openai",
+  "model": "hf:zai-org/GLM-4.7",
+  "modelParams": {
+    "temperature": 1
+  },
+  "ephemeralSettings": {
+    "auth-keyfile": "/Users/acoliver/.llxprt/keys/.synthetic_key",
+    "context-limit": 190000,
+    "base-url": "https://api.synthetic.new/openai/v1",
+    "shell-replacement": true,
+    "streaming": "disabled",
+    "reasoning.enabled": true,
+    "reasoning.includeInContext": true,
+    "reasoning.includeInResponse": true,
+    "reasoning.stripFromContext": "none"
+  }
+}

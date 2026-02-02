@@ -1,0 +1,30 @@
+.listSelector {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+}
+
+.listDropdown {
+  background-color: var(--bg-tertiary);
+  border: 1px solid var(--border-default);
+  color: var(--text-primary);
+  padding: var(--spacing-sm) var(--spacing-lg);
+  border-radius: var(--radius-md);
+  font-size: var(--font-md);
+  cursor: pointer;
+  min-width: 200px;
+}
+
+.listDropdown:hover {
+  background-color: var(--border-default);
+}
+
+.listDropdown:focus {
+  outline: none;
+  border-color: var(--border-focus);
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}

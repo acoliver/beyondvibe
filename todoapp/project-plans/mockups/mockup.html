@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Todo Chat App - Mockup</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: #0d1117;
+      color: #c9d1d9;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .app-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 20px;
+      background-color: #161b22;
+      border-bottom: 1px solid #30363d;
+    }
+
+    .list-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .list-dropdown {
+      background-color: #21262d;
+      border: 1px solid #30363d;
+      color: #c9d1d9;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .header-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn {
+      padding: 8px 16px;
+      border-radius: 6px;
+      border: 1px solid #30363d;
+      background-color: #21262d;
+      color: #c9d1d9;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .btn:hover {
+      background-color: #30363d;
+    }
+
+    .btn-primary {
+      background-color: #238636;
+      border-color: #238636;
+    }
+
+    .btn-primary:hover {
+      background-color: #2ea043;
+    }
+
+    .btn-danger {
+      border-color: #f85149;
+      color: #f85149;
+    }
+
+    .btn-danger:hover {
+      background-color: #f8514922;
+    }
+
+    /* Main Content */
+    .main-content {
+      display: flex;
+      flex: 1;
+      overflow: hidden;
+    }
+
+    /* Chat Panel */
+    .chat-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      border-right: 1px solid #30363d;
+      max-width: 50%;
+    }
+
+    .chat-messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .message {
+      max-width: 85%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      line-height: 1.5;
+    }
+
+    .message-assistant {
+      background-color: #21262d;
+      align-self: flex-start;
+      border-bottom-left-radius: 4px;
+    }
+
+    .message-user {
+      background-color: #238636;
+      align-self: flex-end;
+      border-bottom-right-radius: 4px;
+    }
+
+    .message-system {
+      background-color: #1f6feb22;
+      border: 1px solid #1f6feb;
+      align-self: center;
+      font-size: 13px;
+      color: #58a6ff;
+    }
+
+    .chat-input-container {
+      padding: 16px 20px;
+      border-top: 1px solid #30363d;
+      background-color: #161b22;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-input {
+      flex: 1;
+      padding: 12px 16px;
+      border-radius: 8px;
+      border: 1px solid #30363d;
+      background-color: #0d1117;
+      color: #c9d1d9;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .chat-input:focus {
+      border-color: #58a6ff;
+    }
+
+    .chat-input::placeholder {
+      color: #6e7681;
+    }
+
+    .clear-context-btn {
+      font-size: 12px;
+      padding: 6px 12px;
+      margin-top: 8px;
+    }
+
+    /* Todo Panel */
+    .todo-panel {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      max-width: 50%;
+    }
+
+    .todo-header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #30363d;
+      background-color: #161b22;
+    }
+
+    .todo-header h2 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #c9d1d9;
+    }
+
+    .todo-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px;
+    }
+
+    .todo-item {
+      display: flex;
+      align-items: center;
+      padding: 12px 16px;
+      background-color: #161b22;
+      border: 1px solid #30363d;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      cursor: grab;
+      transition: all 0.2s;
+    }
+
+    .todo-item:hover {
+      border-color: #58a6ff;
+    }
+
+    .todo-item.dragging {
+      opacity: 0.5;
+      border-color: #58a6ff;
+    }
+
+    .todo-item.completed {
+      opacity: 0.6;
+    }
+
+    .todo-item.completed .todo-text {
+      text-decoration: line-through;
+      color: #6e7681;
+    }
+
+    .todo-item.overdue {
+      border-color: #f85149;
+      background-color: #f8514911;
+    }
+
+    .todo-item.overdue .todo-due-date {
+      color: #f85149;
+    }
+
+    .todo-checkbox {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #30363d;
+      border-radius: 4px;
+      margin-right: 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .todo-checkbox.checked {
+      background-color: #238636;
+      border-color: #238636;
+    }
+
+    .todo-checkbox.checked::after {
+      content: "\\2713";
+      color: white;
+      font-size: 14px;
+    }
+
+    .todo-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .todo-text {
+      font-size: 14px;
+      color: #c9d1d9;
+      margin-bottom: 4px;
+    }
+
+    .todo-due-date {
+      font-size: 12px;
+      color: #6e7681;
+    }
+
+    .todo-actions {
+      display: flex;
+      gap: 4px;
+      opacity: 0;
+      transition: opacity 0.2s;
+    }
+
+    .todo-item:hover .todo-actions {
+      opacity: 1;
+    }
+
+    .todo-action-btn {
+      padding: 4px 8px;
+      border: none;
+      background: transparent;
+      color: #6e7681;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+
+    .todo-action-btn:hover {
+      background-color: #21262d;
+      color: #c9d1d9;
+    }
+
+    .todo-action-btn.delete:hover {
+      color: #f85149;
+    }
+
+    .add-todo-container {
+      padding: 12px;
+      border-top: 1px solid #30363d;
+      background-color: #161b22;
+    }
+
+    .add-todo-btn {
+      width: 100%;
+      padding: 12px;
+      border: 2px dashed #30363d;
+      background: transparent;
+      color: #6e7681;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+
+    .add-todo-btn:hover {
+      border-color: #58a6ff;
+      color: #58a6ff;
+    }
+
+    /* Divider for completed items */
+    .completed-divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 16px;
+      color: #6e7681;
+      font-size: 12px;
+    }
+
+    .completed-divider::before,
+    .completed-divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background-color: #30363d;
+    }
+
+    /* Loading indicator */
+    .typing-indicator {
+      display: flex;
+      gap: 4px;
+      padding: 12px 16px;
+      background-color: #21262d;
+      border-radius: 12px;
+      border-bottom-left-radius: 4px;
+      align-self: flex-start;
+      max-width: 60px;
+    }
+
+    .typing-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #6e7681;
+      border-radius: 50%;
+      animation: typing 1.4s infinite;
+    }
+
+    .typing-dot:nth-child(2) {
+      animation-delay: 0.2s;
+    }
+
+    .typing-dot:nth-child(3) {
+      animation-delay: 0.4s;
+    }
+
+    @keyframes typing {
+      0%, 60%, 100% {
+        transform: translateY(0);
+      }
+      30% {
+        transform: translateY(-4px);
+      }
+    }
+
+    /* Scrollbar styling */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0d1117;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #30363d;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #484f58;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="list-selector">
+        <select class="list-dropdown">
+          <option>Rome Trip</option>
+          <option>Weekly Groceries</option>
+          <option>Work Projects</option>
+        </select>
+      </div>
+      <div class="header-actions">
+        <button class="btn btn-primary">+ New List</button>
+        <button class="btn btn-danger">Delete List</button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Chat Panel -->
+      <section class="chat-panel">
+        <div class="chat-messages">
+          <div class="message message-assistant">
+            Where would you like to go today?
+          </div>
+          <div class="message message-user">
+            I want to plan a trip to Rome in March. Can you help me organize everything I need to do?
+          </div>
+          <div class="message message-assistant">
+            I'd love to help you plan your Rome trip! Let me add some essential tasks to get you started. I've added booking your flight and hotel as top priorities since those tend to book up. I also added planning your itinerary and researching restaurants.
+            <br><br>
+            When in March are you thinking? That will help me set appropriate due dates. Also, is this your first time visiting Rome?
+          </div>
+          <div class="message message-user">
+            Mid-March, around the 20th. And yes, first time!
+          </div>
+          <div class="message message-assistant">
+            Exciting! First time in Rome is magical. I've updated the due dates - you'll want to book flights and hotel by early March to get good rates.
+            <br><br>
+            Since it's your first visit, I've also added "Research must-see attractions" and "Look into Vatican tickets" - those need to be booked well in advance, especially for the Sistine Chapel.
+            <br><br>
+            Is there anything specific you're hoping to see or do? Food tours, historical sites, day trips?
+          </div>
+          <div class="message message-system">
+            You marked "Research must-see attractions" as done
+          </div>
+          <div class="message message-assistant">
+            Great progress! What did you find? Any particular sites you're most excited about?
+          </div>
+          <div class="typing-indicator">
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+            <div class="typing-dot"></div>
+          </div>
+        </div>
+        <div class="chat-input-container">
+          <div class="chat-input-row">
+            <input type="text" class="chat-input" placeholder="Type a message...">
+            <button class="btn btn-primary">Send</button>
+          </div>
+          <button class="btn clear-context-btn">Clear Context</button>
+        </div>
+      </section>
+
+      <!-- Todo Panel -->
+      <section class="todo-panel">
+        <div class="todo-header">
+          <h2>Rome Trip</h2>
+        </div>
+        <div class="todo-list">
+          <!-- Active todos -->
+          <div class="todo-item overdue">
+            <div class="todo-checkbox"></div>
+            <div class="todo-content">
+              <div class="todo-text">Book flight to Rome</div>
+              <div class="todo-due-date">2025.03.01 - OVERDUE</div>
+            </div>
+            <div class="todo-actions">
+              <button class="todo-action-btn">Edit</button>
+              <button class="todo-action-btn delete">Delete</button>
+            </div>
+          </div>
+
+          <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <div class="todo-content">
+              <div class="todo-text">Reserve hotel near Spanish Steps</div>
+              <div class="todo-due-date">2025.03.05</div>
+            </div>
+            <div class="todo-actions">
+              <button class="todo-action-btn">Edit</button>
+              <button class="todo-action-btn delete">Delete</button>
+            </div>
+          </div>
+
+          <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <div class="todo-content">
+              <div class="todo-text">Book Vatican tickets (Sistine Chapel)</div>
+              <div class="todo-due-date">2025.03.08:10:00</div>
+            </div>
+            <div class="todo-actions">
+              <button class="todo-action-btn">Edit</button>
+              <button class="todo-action-btn delete">Delete</button>
+            </div>
+          </div>
+
+          <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <div class="todo-content">
+              <div class="todo-text">Plan daily itinerary</div>
+              <div class="todo-due-date">2025.03.15</div>
+            </div>
+            <div class="todo-actions">
+              <button class="todo-action-btn">Edit</button>
+              <button class="todo-action-btn delete">Delete</button>
+            </div>
+          </div>
+
+          <div class="todo-item">
+            <div class="todo-checkbox"></div>
+            <div class="todo-content">
+              <div class="todo-text">Research restaurants in Trastevere</div>
+              <div class="todo-due-date"></div>
+            </div>
+            <div class="todo-actions">
+              <button class="todo-action-btn">Edit</button>
+              <button class="todo-action-btn delete">Delete</button>
+            </div>
+          </div>
+
+          <!-- Completed divider -->
+          <div class="completed-divider">Completed</div>
+
+          <!-- Completed todos -->
+          <div class="todo-item completed">
+            <div class="todo-checkbox checked"></div>
+            <div class="todo-content">
+              <div class="todo-text">Research must-see attractions</div>
+              <div class="todo-due-date">2025.02.28</div>
+            </div>
+            <div class="todo-actions">
+              <button class="todo-action-btn">Edit</button>
+              <button class="todo-action-btn delete">Delete</button>
+            </div>
+          </div>
+
+          <div class="todo-item completed">
+            <div class="todo-checkbox checked"></div>
+            <div class="todo-content">
+              <div class="todo-text">Check passport expiration</div>
+              <div class="todo-due-date">2025.02.15</div>
+            </div>
+            <div class="todo-actions">
+              <button class="todo-action-btn">Edit</button>
+              <button class="todo-action-btn delete">Delete</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="add-todo-container">
+          <button class="add-todo-btn">+ Add Todo</button>
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

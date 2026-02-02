@@ -1,0 +1,20 @@
+.action {
+  background-color: #1f2a37;
+  border: 1px solid var(--accent-blue);
+  border-radius: var(--radius-xl);
+  padding: var(--spacing-md) var(--spacing-lg);
+  align-self: flex-start;
+  font-size: var(--font-sm);
+  color: var(--accent-blue-light);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-sm);
+}
+
+.checkmark {
+  color: var(--accent-blue);
+}
+
+.details {
+  color: var(--text-secondary);
+}

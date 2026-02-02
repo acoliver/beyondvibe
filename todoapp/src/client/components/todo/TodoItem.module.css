@@ -1,0 +1,121 @@
+.item {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-md);
+  padding: var(--spacing-md) var(--spacing-lg);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-lg);
+  margin-bottom: var(--spacing-sm);
+  cursor: grab;
+  transition: all var(--transition-normal);
+}
+
+.item:hover {
+  border-color: var(--border-focus);
+}
+
+.item.done {
+  opacity: 0.7;
+}
+
+.item.overdue {
+  border-color: var(--border-danger);
+  background-color: rgba(248, 81, 73, 0.07);
+}
+
+.dragHandle {
+  color: var(--text-secondary);
+  cursor: grab;
+  user-select: none;
+}
+
+.dragHandle:active {
+  cursor: grabbing;
+}
+
+.checkbox {
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: white;
+  font-size: var(--font-xs);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.checkbox:hover {
+  border-color: var(--accent-green);
+}
+
+.checkbox.checked {
+  background-color: var(--accent-green);
+  border-color: var(--accent-green);
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.text {
+  font-size: var(--font-md);
+  color: var(--text-primary);
+}
+
+.item.done .text {
+  text-decoration: line-through;
+  color: var(--text-muted);
+}
+
+.dueDate {
+  font-size: var(--font-xs);
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+.overdueDue {
+  color: var(--text-danger);
+}
+
+.actions {
+  display: flex;
+  gap: var(--spacing-xs);
+  opacity: 0;
+  transition: opacity var(--transition-normal);
+}
+
+.item:hover .actions {
+  opacity: 1;
+}
+
+.actionBtn {
+  padding: var(--spacing-xs) var(--spacing-sm);
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  border-radius: var(--radius-sm);
+  font-size: var(--font-xs);
+  cursor: pointer;
+}
+
+.actionBtn:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+.deleteBtn:hover {
+  color: var(--text-danger);
+}
+
+.dragging {
+  opacity: 0.5;
+  border-color: var(--border-focus);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,2 @@
+# Beyond Vibe Coding - Part One - Installing LLxprt Code, UI Mocks and Plans
+slide1.md

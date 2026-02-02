@@ -1,0 +1,35 @@
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--bg-primary);
+  padding: var(--spacing-xl);
+}
+
+.content {
+  text-align: center;
+  max-width: 500px;
+}
+
+.title {
+  font-size: 24px;
+  color: var(--text-danger);
+  margin-bottom: var(--spacing-md);
+}
+
+.message {
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-lg);
+}
+
+.details {
+  background-color: var(--bg-secondary);
+  padding: var(--spacing-md);
+  border-radius: var(--radius-md);
+  font-size: var(--font-sm);
+  color: var(--text-muted);
+  margin-bottom: var(--spacing-lg);
+  overflow-x: auto;
+  text-align: left;
+}

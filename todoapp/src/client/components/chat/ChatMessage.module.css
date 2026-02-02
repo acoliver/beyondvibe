@@ -1,0 +1,28 @@
+.message {
+  max-width: 85%;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-xl);
+  line-height: 1.5;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.user {
+  background-color: var(--accent-green);
+  align-self: flex-end;
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.assistant {
+  background-color: var(--bg-tertiary);
+  align-self: flex-start;
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.system {
+  background-color: rgba(31, 111, 235, 0.13);
+  border: 1px solid var(--accent-blue);
+  align-self: center;
+  font-size: var(--font-sm);
+  color: var(--text-info);
+}
